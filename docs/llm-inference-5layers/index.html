@@ -164,6 +164,9 @@ figcaption{font-size:.81rem; color:var(--faint); margin-top:.75rem; line-height:
       </div>
       <h2 id="_1">摘要</h2>
 <p>大模型推理优化不是一个单点技术，而是<strong>从模型结构一直下探到 GPU 调度的五个层次</strong>。原文建议把它理解成五层，逐层深入：模型层、算法层、算子层、编译层、系统层。这五层并不独立——一个真实优化往往要跨好几层协同，所以推理优化工程师必须有跨层知识。本文按这五层拆解每一层优化什么、典型技术是什么、要理解到什么深度，并说明为什么「逐层深入」的目的是能沿链条定位瓶颈，而不是把五层割裂。</p>
+<ul>
+<figure class="fig-wide"><img src="img/00_five_layers.png" alt="图 1｜大模型推理优化的五个层次：从模型层逐层下探到系统层" loading="lazy"><figcaption>图 1｜大模型推理优化的五个层次：从模型层逐层下探到系统层</figcaption></figure>
+</ul>
 <h2 id="_2">背景与现状：推理优化到底在优化什么</h2>
 <p>脱离具体场景谈优化没有意义。先看一次 LLM 推理请求从头到尾发生了什么：</p>
 <p>用户输入 Prompt → Tokenizer 切成 Token → Embedding 转成向量 → Transformer 逐层计算 → 分出 Prefill 与 Decode 两个阶段 → 逐 Token 生成 → 输出结果。</p>
