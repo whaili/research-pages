@@ -160,7 +160,7 @@ figcaption{font-size:.81rem; color:var(--faint); margin-top:.75rem; line-height:
     <article>
       <div class="meta">
         <span class="tag">AI · 推理优化</span><span>2026-12-02</span><span>·</span>
-        <span>约 7 分钟读完</span>
+        <span>约 8 分钟读完</span>
       </div>
       <h2 id="_1">摘要</h2>
 <p>大模型推理优化不是一个单点技术，而是<strong>从模型结构一直下探到 GPU 调度的五个层次</strong>。原文建议把它理解成五层，逐层深入：模型层、算法层、算子层、编译层、系统层。这五层并不独立——一个真实优化往往要跨好几层协同，所以推理优化工程师必须有跨层知识。本文按这五层拆解每一层优化什么、典型技术是什么、要理解到什么深度，并说明为什么「逐层深入」的目的是能沿链条定位瓶颈，而不是把五层割裂。</p>
@@ -171,6 +171,9 @@ figcaption{font-size:.81rem; color:var(--faint); margin-top:.75rem; line-height:
 <p>脱离具体场景谈优化没有意义。先看一次 LLM 推理请求从头到尾发生了什么：</p>
 <p>用户输入 Prompt → Tokenizer 切成 Token → Embedding 转成向量 → Transformer 逐层计算 → 分出 Prefill 与 Decode 两个阶段 → 逐 Token 生成 → 输出结果。</p>
 <p>这条链路上，性能损耗不是集中在某一点，而是分布在多个层次。所以原文把它拆成五个层次，逐层深入——从最贴近模型的抽象，一层层往硬件执行下探。</p>
+<ul>
+<figure class="fig-wide"><img src="img/01_request_flow.png" alt="图 2｜一次推理请求的链路：Prefill 与 Decode 吃的是不同资源" loading="lazy"><figcaption>图 2｜一次推理请求的链路：Prefill 与 Decode 吃的是不同资源</figcaption></figure>
+</ul>
 <h2 id="_3">核心维度一：模型层</h2>
 <p>优化对象：模型结构、计算量、数值精度。典型技术：GQA、MoE、量化。</p>
 <ul>
@@ -212,7 +215,14 @@ figcaption{font-size:.81rem; color:var(--faint); margin-top:.75rem; line-height:
 <li>算子层：要能写出低精度数据的计算 Kernel。</li>
 <li>系统层：要管理量化后 KV Cache 的显存分配。</li>
 </ul>
-<p>这就是为什么只懂调度器、或只懂算子，都看不透一个瓶颈到底卡在哪。所谓「逐层深入」，深入的目的不是把五层割裂开，而是能沿链条从上往下追——一个现象在每一层分别表现成什么、由哪一层主导。要看懂深度分配：推理平台研发重调度与分布式（算法层 + 系统层）；推理性能优化重 GPU 架构、算子、Kernel、性能分析（算子层 + 编译层）；底层推理引擎研发则编译器、算子、模型结构、系统架构都要通。</p>
+<p>这就是为什么只懂调度器、或只懂算子，都看不透一个瓶颈到底卡在哪。</p>
+<ul>
+<figure class="fig-wide"><img src="img/02_kv_quant_layers.png" alt="图 3｜为什么 KV Cache 量化必须跨四层理解" loading="lazy"><figcaption>图 3｜为什么 KV Cache 量化必须跨四层理解</figcaption></figure>
+</ul>
+<p>所谓「逐层深入」，深入的目的不是把五层割裂开，而是能沿链条从上往下追——一个现象在每一层分别表现成什么、由哪一层主导。要看懂深度分配：推理平台研发重调度与分布式（算法层 + 系统层）；推理性能优化重 GPU 架构、算子、Kernel、性能分析（算子层 + 编译层）；底层推理引擎研发则编译器、算子、模型结构、系统架构都要通。</p>
+<ul>
+<figure class="fig-wide"><img src="img/03_layer_map.png" alt="图 4｜五层各自主导什么：优化对象与典型技术对照" loading="lazy"><figcaption>图 4｜五层各自主导什么：优化对象与典型技术对照</figcaption></figure>
+</ul>
 <h2 id="_9">结论</h2>
 <ul>
 <li>证据支持什么：推理优化是一条从模型 → 算法 → 算子 → 编译 → 系统的下探链，五层协同而非孤立；KV Cache 量化这类典型优化天然跨四层。<strong>已确认</strong>。</li>
