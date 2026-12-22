@@ -1,0 +1,27 @@
+{
+  "site": {
+    "eyebrow": "RESEARCH NOTES",
+    "title": "调研库",
+    "pageTitle": "调研库 · Research",
+    "description": "技术调研报告，每篇一条问题链，讲清为什么演变成现在这样。",
+    "lede": "每篇只回答一条问题链：起点是真实需求，中间每个方案都是被上一个方案的缺陷逼出来的，终点是今天你在用的那套东西。",
+    "footer": "纯静态页，无脚本追踪。字体跟随系统，深浅色自适应。"
+  },
+  "categoryOrder": [
+    "AI 基础设施",
+    "大模型推理",
+    "安全与认证",
+    "系统架构"
+  ],
+  "series": [
+    {
+      "id": "ai-infra-chain",
+      "title": "AI 基础设施与大模型推理",
+      "desc": "从底层 GPU/NPU 软件栈分层到推理优化五层框架，理解大模型算力与性能的全貌。",
+      "articles": [
+        "gpu-llm-software-stack",
+        "llm-inference-5layers"
+      ]
+    }
+  ]
+}
